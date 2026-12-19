@@ -160,4 +160,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECUR
 
 ## License
 
-MIT © OpenSyber
+MIT © 2026 FinsavvyAI
