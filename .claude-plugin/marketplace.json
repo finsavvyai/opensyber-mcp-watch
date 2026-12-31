@@ -1,0 +1,20 @@
+{
+  "name": "opensyber",
+  "owner": {
+    "name": "OpenSyber",
+    "email": "support@opensyber.cloud"
+  },
+  "metadata": {
+    "description": "Security tooling for AI coding agents from OpenSyber."
+  },
+  "plugins": [
+    {
+      "name": "agent-guard",
+      "source": "./packages/agent-guard/plugin",
+      "description": "Runtime guard for tool calls plus a skill for auditing installed skills, hooks and MCP servers. Requires the agent-guard CLI (npm i -g @opensyber/agent-guard).",
+      "version": "0.1.0",
+      "category": "security",
+      "license": "MIT"
+    }
+  ]
+}
