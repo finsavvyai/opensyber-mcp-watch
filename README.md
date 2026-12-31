@@ -126,6 +126,21 @@ Snyk, Cisco `mcp-scanner`, Pipelock, and Straiker hash MCP tool definitions once
 
 This is the first piece of [OpenSyber](https://opensyber.cloud) — AI Agent Detection & Response for regulated industries.
 
+## Also in this repo: `agent-guard`
+
+`mcp-watch` fingerprints what running MCP servers serve. [`@opensyber/agent-guard`](packages/agent-guard) covers the rest of what a coding agent loads and does:
+
+```bash
+npx @opensyber/agent-guard demo      # a simulated compromised setup; touches nothing real
+npx @opensyber/agent-guard scan      # audit installed skills, hooks, MCP configs, permission settings and rules files
+agent-guard install                  # block dangerous tool calls before they run
+```
+
+- **Scan** every agent on the machine and in the repository (Claude Code, Codex, Copilot, Cursor, Grok Build, Gemini CLI, Windsurf, Devin, OpenCode) for hidden Unicode, download-and-run steps, credential access, exfiltration endpoints, plain-text secrets, unpinned MCP packages and bypassed permission prompts, with a grade, JSON, SARIF and a record of what changed since the last scan.
+- **Guard** each agent's pre-tool hook: deny `curl … | sh`, reads of `~/.ssh` and `~/.aws`, writes to shell profiles and git hooks, and secrets sent over the network; ask a human before `git push --force`, `terraform destroy` or an agent editing its own configuration. Every decision goes to a hash-chained audit log.
+
+Reference: [docs/agent-guard.md](docs/agent-guard.md).
+
 ## Roadmap
 
 - ✓ MCP HTTP transport
@@ -142,6 +157,7 @@ This repo is a pnpm workspace:
 |---|---|---|
 | `packages/core` | `@opensyber/mcp-watch-core` | Fingerprinting + drift classification. No deps, no I/O. Shared by the CLI and the cloud layer so both score drift identically. |
 | `packages/cli` | `@opensyber/mcp-watch` | This CLI / local watcher. |
+| `packages/agent-guard` | `@opensyber/agent-guard` | Scanner for installed skills, hooks, MCP configs and settings, plus the runtime guard for agent tool calls. No runtime deps. |
 | `packages/server` | `@opensyber/mcp-watch-server` | The hosted **cloud layer** (multi-tenant ingest + fleet analysis). Early scaffold. |
 
 ```bash

@@ -21,6 +21,12 @@ importers:
         specifier: ^4.0.18
         version: 4.1.8(@types/node@22.19.20)(vite@8.0.16(@types/node@22.19.20)(esbuild@0.27.7))
 
+  packages/agent-guard:
+    devDependencies:
+      '@opensyber/mcp-watch-core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/cli:
     dependencies:
       better-sqlite3:

@@ -17,6 +17,7 @@ This is a pnpm workspace:
 
 - `packages/core` (`@opensyber/mcp-watch-core`) — fingerprinting + drift rules, no deps/no I/O.
 - `packages/cli` (`@opensyber/mcp-watch`) — the local watcher.
+- `packages/agent-guard` (`@opensyber/agent-guard`) — the agent surface scanner and runtime guard (see [docs/agent-guard.md](docs/agent-guard.md)). Zero runtime dependencies; keep it that way.
 - `packages/server` (`@opensyber/mcp-watch-server`) — the hosted cloud layer (see [docs/cloud-architecture.md](docs/cloud-architecture.md)).
 
 Run a single package with `pnpm --filter <name> <script>`.
@@ -49,8 +50,9 @@ Node 20+ required. `better-sqlite3` is a native module — `pnpm rebuild better-
 
 ## Releasing
 
-Two paths publish the public packages (`@opensyber/mcp-watch-core` and
-`@opensyber/mcp-watch`; the `server` package is `private` and never published).
+Two paths publish the public packages (`@opensyber/mcp-watch-core`,
+`@opensyber/mcp-watch` and `@opensyber/agent-guard`; the `server` package is
+`private` and never published).
 
 **Local (self-contained, recommended):**
 
@@ -62,7 +64,9 @@ scripts/release.sh             # publish to npm + push a vX.Y.Z tag
 Requires `npm whoami` to succeed for a `@opensyber` owner. `pnpm -r publish`
 skips already-published versions and private packages, so it is idempotent.
 Bump versions in `packages/*/package.json` (and `VERSION` in
-`packages/cli/src/cli.ts`) before releasing.
+`packages/cli/src/cli.ts`) before releasing. For `agent-guard`, the version also
+lives in `src/version.ts`, `plugin/.claude-plugin/plugin.json` and
+`.claude-plugin/marketplace.json`; a test fails if they drift apart.
 
 **CI (tag-triggered):** pushing a `vX.Y.Z` tag runs `.github/workflows/publish.yml`.
 That workflow must run **`pnpm -r publish`** (not `pnpm publish`) — the workspace

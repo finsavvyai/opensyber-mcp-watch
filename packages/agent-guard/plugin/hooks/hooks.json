@@ -1,0 +1,17 @@
+{
+  "description": "agent-guard runtime guard: checks every tool call against the policy before it runs.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-guard hook --agent claude",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -7,6 +7,7 @@
 # What it publishes:
 #   - @opensyber/mcp-watch-core   (public)
 #   - @opensyber/mcp-watch        (public)
+#   - @opensyber/agent-guard      (public)
 #   - @opensyber/mcp-watch-server is `private` and is skipped by design.
 #   `pnpm -r publish` also skips any version already on the registry, so
 #   re-running is safe and idempotent.
@@ -90,3 +91,4 @@ echo ""
 echo "✓ Released v${VERSION}"
 echo "    https://www.npmjs.com/package/@opensyber/mcp-watch"
 echo "    https://www.npmjs.com/package/@opensyber/mcp-watch-core"
+echo "    https://www.npmjs.com/package/@opensyber/agent-guard"

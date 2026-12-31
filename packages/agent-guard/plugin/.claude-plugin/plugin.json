@@ -1,0 +1,14 @@
+{
+  "name": "agent-guard",
+  "version": "0.1.0",
+  "description": "Blocks dangerous tool calls before they run (downloads piped into a shell, reads of credential stores, writes to start-up files, data sent to exfiltration hosts) and adds a skill for auditing installed skills, hooks and MCP servers. Requires the agent-guard CLI: npm i -g @opensyber/agent-guard",
+  "author": {
+    "name": "OpenSyber",
+    "email": "support@opensyber.cloud",
+    "url": "https://opensyber.cloud"
+  },
+  "homepage": "https://github.com/finsavvyai/opensyber-mcp-watch/tree/main/packages/agent-guard",
+  "repository": "https://github.com/finsavvyai/opensyber-mcp-watch",
+  "license": "MIT",
+  "keywords": ["security", "guardrails", "hooks", "mcp", "skills", "audit"]
+}

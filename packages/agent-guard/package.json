@@ -1,0 +1,69 @@
+{
+  "name": "@opensyber/agent-guard",
+  "version": "0.1.0",
+  "description": "Audit and guard AI coding agents. Scans installed skills, hooks, MCP configs and permission settings across Claude Code, Codex, Copilot, Cursor/Grok Build, Windsurf/Devin and Gemini CLI, and blocks dangerous tool calls at runtime.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agent-guard": "./dist/cli.js",
+    "opensyber-agent-guard": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint: skip (no eslint config)'",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@opensyber/mcp-watch-core": "workspace:*"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-security",
+    "ai-agents",
+    "agent-skills",
+    "mcp",
+    "model-context-protocol",
+    "hooks",
+    "guardrails",
+    "prompt-injection",
+    "supply-chain",
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot",
+    "gemini-cli",
+    "sarif",
+    "opensyber"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/finsavvyai/opensyber-mcp-watch.git",
+    "directory": "packages/agent-guard"
+  },
+  "homepage": "https://opensyber.cloud",
+  "bugs": "https://github.com/finsavvyai/opensyber-mcp-watch/issues",
+  "author": "OpenSyber <support@opensyber.cloud>"
+}
